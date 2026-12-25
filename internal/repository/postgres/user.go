@@ -7,6 +7,7 @@ import (
 	"odds-pulse/internal/domain"
 
 	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
@@ -27,6 +28,10 @@ func (r *UserRepository) Create(ctx context.Context, user *domain.User) error {
 
 	err := r.pool.QueryRow(ctx, query, user.Email, user.PasswordHash, user.TelegramChatID).Scan(&user.ID, &user.CreatedAt)
 	if err != nil {
+		var pgErr *pgconn.PgError
+		if errors.As(err, &pgErr) && pgErr.Code == "23505" {
+			return domain.ErrUserExists
+		}
 		return fmt.Errorf("create user: %w", err)
 	}
 	return nil

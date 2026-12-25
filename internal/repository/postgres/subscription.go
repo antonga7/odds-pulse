@@ -47,7 +47,7 @@ func (r *SubscriptionRepository) GetByUserID(ctx context.Context, userID int64) 
 	}
 	defer rows.Close()
 
-	var subs []domain.Subscription
+	subs := make([]domain.Subscription, 0)
 	for rows.Next() {
 		var sub domain.Subscription
 		if err := rows.Scan(

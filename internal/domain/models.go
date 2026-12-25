@@ -6,7 +6,12 @@ import (
 )
 
 // ErrNotFound - общая ошибка для всего проекта: «запись не найдена».
-var ErrNotFound = errors.New("entity not found")
+var (
+	ErrNotFound           = errors.New("entity not found")
+	ErrInvalidCredentials = errors.New("invalid email or password")
+	ErrInvalidToken       = errors.New("invalid or expired token")
+	ErrUserExists         = errors.New("user already exists")
+)
 
 type User struct {
 	ID             int64     `json:"id"`
